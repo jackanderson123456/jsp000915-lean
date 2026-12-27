@@ -20,6 +20,8 @@ Here $\log$ is natural. The constants make the proof explicit and are very far f
 
 This realizes the infinite-sequence bound discussed in [van Doorn and Tao, §1.3, pp. 4–5](https://arxiv.org/pdf/2512.01087v2#page=4). In particular one sequence eventually beats every geometric growth rate $c^n$, $c>1$. This answers the question about the necessity of exponential growth on [p. 179 of Erdős's 1981 article](https://users.renyi.hu/~p_erdos/1981-33.pdf#page=9), for which the qualitative answer was already known. **The optimal growth rate and the possibility of polynomial growth remain unresolved here.**
 
+**Earlier proof of the same bound.** [Yongxian Zhang, *One infinite set with squarefree pairwise sums at the Konyagin scale*, 1 December 2026](https://zenodo.org/records/24711180), already gives the all-scale theorem, including the diagonal. That preprint was missing from the first bibliography here. The overlap includes a common orientation and control of prior terms. This project supplies an explicit proof and its Lean 4 implementation. No priority for the mathematical rate is claimed.
+
 ## Why the infinite construction works
 
 At each small odd prime, randomly orient every pair of opposite nonzero residues modulo the prime square. A second-moment argument gives a single table of signs that works at every stage, including on all progressions used by the sieve. Once a prime is active, new terms take only residues of positive sign. Old terms from before activation can have either sign. A bound on their number lets us pay for the exceptional residues inside the sieve. We then extend nested sets and enumerate their union.
@@ -59,6 +61,6 @@ The cache step supplies prebuilt dependency artifacts. The project itself builds
 
 ## Prior work and contributions
 
-See [the references and comparison](PROOF.md#prior-work-and-scope). The finite scale is due to S. V. Konyagin. Wouter van Doorn and Terence Tao obtained a subexponential infinite sequence and indicated the stronger scale established here. Xiyu Hu later reported a logarithmic-square bound and a partial Lean development. Those authors receive credit for their respective work. This project uses no external proof as a black box outside Lean and Mathlib.
+See [the references and comparison](PROOF.md#prior-work-and-scope). The finite scale is due to S. V. Konyagin. Wouter van Doorn and Terence Tao obtained a subexponential infinite sequence and indicated the stronger scale established here. Xiyu Hu later reported a logarithmic-square bound and a partial Lean development. Yongxian Zhang gave the all-scale result on 1 December 2026. This project uses no external proof as a black box outside Lean and Mathlib.
 
-GitHub user **jackanderson123456** directed the research and authorized the submission. **OpenAI Codex** developed the mathematical argument, wrote the exposition and Lean code, and performed the computational checks. This is an AI-generated contribution. Independent human review, priority and prize eligibility are separate from the Lean checks.
+GitHub user **jackanderson123456** directed the research and authorized the submission. **OpenAI Codex** derived the version of the argument presented here, wrote the exposition and Lean code, and performed the computational checks. This is an AI-generated contribution. Independent human review, priority and prize eligibility are separate from the Lean checks.
