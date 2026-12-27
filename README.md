@@ -22,6 +22,14 @@ This realizes the infinite-sequence bound discussed in [van Doorn and Tao, §1.3
 
 **Earlier proof of the same bound.** [Yongxian Zhang, *One infinite set with squarefree pairwise sums at the Konyagin scale*, 1 December 2026](https://zenodo.org/records/24711180), already gives the all-scale theorem, including the diagonal. That preprint was missing from the first bibliography here. The overlap includes a common orientation and control of prior terms. This project supplies an explicit proof and its Lean 4 implementation. No priority for the mathematical rate is claimed.
 
+## Prescribed windows and Sidon sets
+
+The [additional proof](WINDOWS.md) lets us place one term in **every** prescribed ordered window $[x_n,x_n+z_n^{128})$ with $x_n+z_n^{128}\le z_n^{367}$, for $z_n$ above the explicit size bounds in the [Lean theorem](SquarefreeSums/Windows/Theorem.lean). We may also forbid values based on the entire previously selected set. The [Sidon corollary](SquarefreeSums/Windows/Sidon.lean) makes distinct unordered index pairs have distinct sums, still squarefree even on the diagonal.
+
+The [all-orders version](SquarefreeSums/Windows/Many.lean) gives unique multiset sums of at most $2^i$ terms for indices at least $i^3 4^i$, and on the entire sequence when $i\le64$. The [unconditional quantitative theorem](SquarefreeSums/Windows/Quantitative.lean) imposes these conclusions **simultaneously** on the same sequence with both growth estimates displayed above.
+
+For instance, writing $f(n)=\exp(C\sqrt{n/\log n})$ for any fixed $C>367\cdot2^{19}$, we can attain $a_n=f(n)+O(f(n)^{128/367})$ and obtain an asymptotic formula for the gaps. See [§4](WINDOWS.md#4-sidon-sets-and-a-prescribed-asymptotic). All these discrete conclusions are formalized. The deduction by real-variable calculus is in prose.
+
 ## Why the infinite construction works
 
 At each small odd prime, randomly orient every pair of opposite nonzero residues modulo the prime square. A second-moment argument gives a single table of signs that works at every stage, including on all progressions used by the sieve. Once a prime is active, new terms take only residues of positive sign. Old terms from before activation can have either sign. A bound on their number lets us pay for the exceptional residues inside the sieve. We then extend nested sets and enumerate their union.
@@ -41,11 +49,15 @@ lake env lean --trust=0 Audit.lean
 lake env leanchecker --fresh --verbose Audit
 ```
 
-The cache step supplies prebuilt dependency artifacts. The project itself builds from source. The two target declarations are in the root namespace in [SquarefreeSums.lean](SquarefreeSums.lean). The theorem statements are proved in place. [Audit.lean](Audit.lean) imports the result, displays the declarations and counting definition, and runs `#print axioms` on both targets. Expected dependencies are
+The cache step supplies prebuilt dependency artifacts. The project itself builds from source. The first two target declarations are in the root namespace in [SquarefreeSums.lean](SquarefreeSums.lean). The theorem statements are proved in place. [Audit.lean](Audit.lean) imports the result, displays the declarations and counting definition, and runs `#print axioms` on the six main declarations and selected intermediate steps. The four additional declarations are linked above. Expected dependencies of the main results are
 
 ```text
 'squarefree_sums_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'erdos_1103_subexponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'squarefree_sums_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'squarefree_sums_sidon_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'squarefree_sums_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'squarefree_sums_quantitative_all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ## Proof map
@@ -58,6 +70,10 @@ The cache step supplies prebuilt dependency artifacts. The project itself builds
 | Larger prime squares and a fresh point | [Tail](SquarefreeSums/Tail.lean), [Avoid](SquarefreeSums/Avoid.lean) |
 | Prime counts, scales and exceptions | [PrimeCount](SquarefreeSums/PrimeCount.lean), [Scales](SquarefreeSums/Scales.lean), [History](SquarefreeSums/History.lean), [Risk](SquarefreeSums/Risk.lean), [Budget](SquarefreeSums/Budget.lean) |
 | Nested construction and estimates for all large indices | [Extension](SquarefreeSums/Extension.lean), [Infinite](SquarefreeSums/Infinite.lean), [Growth](SquarefreeSums/Growth.lean) |
+| Translated progressions and a common orientation | [Row](SquarefreeSums/Windows/Row.lean), [Cost](SquarefreeSums/Windows/Cost.lean), [Common](SquarefreeSums/Windows/Common.lean) |
+| Sieve in short windows and square divisors beyond the cutoff | [Weights](SquarefreeSums/Windows/Weights.lean), [Sieve](SquarefreeSums/Windows/Sieve.lean), [Avoid](SquarefreeSums/Windows/Avoid.lean), [Large](SquarefreeSums/Windows/Large.lean) |
+| Recursive selection and Sidon sets | [Step](SquarefreeSums/Windows/Step.lean), [Path](SquarefreeSums/Windows/Path.lean), [Theorem](SquarefreeSums/Windows/Theorem.lean), [Sidon](SquarefreeSums/Windows/Sidon.lean) |
+| Simultaneous uniqueness of sums on tails and unconditional construction | [Many](SquarefreeSums/Windows/Many.lean), [Quantitative](SquarefreeSums/Windows/Quantitative.lean) |
 
 ## Prior work and contributions
 

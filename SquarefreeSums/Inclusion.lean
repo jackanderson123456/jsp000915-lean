@@ -46,7 +46,8 @@ theorem workload_insert (b : Bans) {F : Finset ℕ} {p : ℕ} (hn : p ∉ F) :
   rw [workload, sum_insert hn, workload]
   ring
 
-private theorem sub_error {f m X H E U q : ℝ} {v w : ℕ → ℝ} (t : Finset ℕ)
+/-- Propagate the error bounds across a single excluded prime. -/
+theorem sub_error {f m X H E U q : ℝ} {v w : ℕ → ℝ} (t : Finset ℕ)
     (k : ℕ) (he : 0 ≤ E) (hu : 0 ≤ U)
     (hw : ∀ i ∈ t, 0 ≤ w i ∧ w i ≤ 2)
     (hf : |f - X * m| ≤ X * ((1/2:ℝ)^(k+1) * H) + U^(k+1) * E)
